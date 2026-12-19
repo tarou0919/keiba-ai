@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>馬は当たっているのに勝てなかった10戦 — 競馬予想サイト運用記その3 | KEIBA AI</title>
+<meta name="description" content="同じ買い方で10レース。選んだ8頭に1〜3着が全部入ったのは7回、それでも当たったのは4回でした。区切りで集計して、何を変えて何を変えなかったかの記録です。">
+<style>
+:root{
+  --turf:#0b1a10; --turf-2:#122417; --rail:#1f3826;
+  --gold:#d6b45c; --gold-dim:#8f7838;
+  --chalk:#e8e6df; --mute:#8d9a8f;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--turf);color:var(--chalk);
+  font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;
+  line-height:1.9;-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:0 clamp(14px,4vw,32px)}
+header{border-bottom:1px solid var(--rail);padding:18px 0}
+header a{color:var(--gold);text-decoration:none;font-weight:700;letter-spacing:.06em}
+header a span{font-size:.7rem;color:var(--mute);font-weight:400;margin-left:8px;letter-spacing:.15em}
+.head{padding:40px 0 24px;border-bottom:1px solid var(--rail)}
+.head time{font-size:.75rem;color:var(--mute);letter-spacing:.1em}
+.head h1{font-size:clamp(1.35rem,4.6vw,1.9rem);color:var(--gold);line-height:1.45;margin-top:8px}
+.tags{margin-top:12px;display:flex;gap:6px;flex-wrap:wrap}
+.tags span{font-size:.66rem;letter-spacing:.08em;padding:2px 8px;border:1px solid var(--gold-dim);color:var(--gold)}
+article{padding:28px 0 48px;font-size:.95rem}
+article p{margin:0 0 1.1em}
+article h2{font-size:1.15rem;color:var(--gold);margin:2.4em 0 .9em;padding-bottom:6px;border-bottom:1px solid var(--rail)}
+article h3{font-size:1rem;color:var(--chalk);margin:1.9em 0 .7em;padding-left:10px;border-left:3px solid var(--gold-dim)}
+article hr{display:none}
+article strong{color:#fff}
+article a{color:var(--gold);word-break:break-all}
+article ul,article ol{margin:0 0 1.2em 1.4em}
+article li{margin-bottom:.35em}
+article code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85em;background:var(--turf-2);
+  border:1px solid var(--rail);padding:1px 5px;border-radius:3px}
+article pre{background:var(--turf-2);border:1px solid var(--rail);padding:12px 14px;overflow-x:auto;
+  margin:0 0 1.2em;font-size:.8rem;line-height:1.6}
+article pre code{background:none;border:0;padding:0}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 1.3em}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th{text-align:left;font-size:.72rem;color:var(--mute);font-weight:400;padding:8px 10px;border-bottom:1px solid var(--rail);white-space:nowrap}
+td{padding:8px 10px;border-bottom:1px solid rgba(31,56,38,.6);vertical-align:top}
+figure{margin:1.4em 0 1.6em}
+figure img{display:block;max-width:100%;height:auto;border:1px solid var(--rail)}
+figcaption{font-size:.75rem;color:var(--mute);margin-top:6px}
+.upd{border-left:3px solid var(--gold-dim);background:var(--turf-2);padding:.8em 1em;margin:0 0 1.1em;font-size:.9rem;color:var(--mute)}
+.upd b{color:var(--chalk)}
+.upd a{color:var(--gold)}
+footer{border-top:1px solid var(--rail);padding:24px 0 40px;font-size:.78rem;color:var(--mute)}
+footer a{color:var(--gold)}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="../">🏇 KEIBA AI<span>競馬AI予想システム</span></a></div></header>
+<div class="wrap">
+  <div class="head">
+    <time datetime="2026-12-18">2026年12月18日</time>
+    <h1>馬は当たっているのに勝てなかった10戦 — 競馬予想サイト運用記その3</h1>
+    <div class="tags"><span>AI活用</span><span>GitHub Pages</span><span>Python</span><span>競馬</span></div>
+  </div>
+  <article>
+<p><a href="./keiba-ai-3weeks-after.html">前回の記事</a>の続きです。プログラミング未経験の会社員が、AIと作った競馬予想サイトを運用し続けている記録です。</p>
+<p>10月11日から同じ買い方で検証を続けて、12月12日の中日新聞杯で10戦に達しました。区切りなので、10戦ぶんを集計して、続けるか変えるかを決めました。</p>
+<p>結論から書くと、<strong>買い方は変えませんでした。</strong> ただ、変えない理由を数字で出していく過程で、思っていたのと違うことがいくつか出てきました。</p>
+<hr />
+<h2>10戦の結果</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>数字</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>検証したレース</td>
+<td>10戦</td>
+</tr>
+<tr>
+<td>的中</td>
+<td>4回</td>
+</tr>
+<tr>
+<td>投資</td>
+<td>8,000円</td>
+</tr>
+<tr>
+<td>払戻</td>
+<td>12,350円</td>
+</tr>
+<tr>
+<td>損益</td>
+<td>+4,350円</td>
+</tr>
+<tr>
+<td>回収率</td>
+<td>154.4%</td>
+</tr>
+</tbody>
+</table></div>
+<p>1戦ずつの明細です。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>戦</th>
+<th>レース</th>
+<th>投資</th>
+<th>払戻</th>
+<th>結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>府中牝馬S</td>
+<td>600円</td>
+<td>2,100円</td>
+<td>○</td>
+</tr>
+<tr>
+<td>2</td>
+<td>秋華賞</td>
+<td>600円</td>
+<td>3,520円</td>
+<td>○</td>
+</tr>
+<tr>
+<td>3</td>
+<td>菊花賞</td>
+<td>600円</td>
+<td>0円</td>
+<td>✕</td>
+</tr>
+<tr>
+<td>4</td>
+<td>天皇賞(秋)</td>
+<td>600円</td>
+<td>0円</td>
+<td>✕</td>
+</tr>
+<tr>
+<td>5</td>
+<td>アルゼンチン共和国杯</td>
+<td>600円</td>
+<td>0円</td>
+<td>✕</td>
+</tr>
+<tr>
+<td>6</td>
+<td>エリザベス女王杯</td>
+<td>1,000円</td>
+<td>5,710円</td>
+<td>○</td>
+</tr>
+<tr>
+<td>7</td>
+<td>マイルCS</td>
+<td>1,000円</td>
+<td>0円</td>
+<td>✕</td>
+</tr>
+<tr>
+<td>8</td>
+<td>ジャパンカップ</td>
+<td>1,000円</td>
+<td>1,020円</td>
+<td>○</td>
+</tr>
+<tr>
+<td>9</td>
+<td>ステイヤーズS</td>
+<td>1,000円</td>
+<td>0円</td>
+<td>✕</td>
+</tr>
+<tr>
+<td>10</td>
+<td>中日新聞杯</td>
+<td>1,000円</td>
+<td>0円</td>
+<td>✕</td>
+</tr>
+</tbody>
+</table></div>
+<p>プラスではありますが、この154.4%より大事な数字が1つ下にあります。</p>
+<p><strong>選んだ8頭の中に1着・2着・3着の馬が全部入っていたのは、10戦中7戦。それでも当たったのは4戦でした。</strong></p>
+<p>馬は当たっている。当たっているのに、券が当たらない。10戦やって一番はっきりしたのはここでした。</p>
+<h2>前提：いま何を試しているか</h2>
+<p>三連複の軸2頭ながしです。軸2頭と相手6頭で6点、各100円で600円。1開催につき1レースだけ買います。</p>
+<ul>
+<li><strong>軸2頭</strong> — 予想アプリが出した ◎ と ○ をそのまま使う。自分の判断を入れない</li>
+<li><strong>相手6頭</strong> — 3着内率の上位3頭（機械枠）と、自分で選ぶ3頭（裁量枠）に分ける</li>
+</ul>
+<p>3着内率というのは「(1着+2着+3着) ÷ 出走数」です。過去に何回3着以内に来たか、という割合だけの指標です。</p>
+<p>この買い方には、はっきりした弱点があります。<strong>軸の2頭が両方3着以内に入らないと、絶対に当たりません。</strong> 片方でも崩れたら、相手6頭が何であっても外れです。検証を始めるときからこれは分かっていて、「10戦たまったら判断する」と書いてありました。今回がその10戦です。</p>
+<h2>8頭に全部いたのに外した日</h2>
+<p>12月5日、中山のステイヤーズステークス。芝3600m、JRAで一番長い重賞です。</p>
+<p>選んだ8頭の中に、1着・2着・3着の3頭が全部いました。それでも外れています。</p>
+<p>軸にしていたホーエリートが<strong>4着</strong>。3着とは<strong>クビ差</strong>でした。</p>
+<p>三連複の配当は25,120円。同じ8頭でも、組み方が違えば取れていました。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>組み方</th>
+<th>点数</th>
+<th>投資</th>
+<th>損益</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>実際（軸2頭ながし）</td>
+<td>10点</td>
+<td>1,000円</td>
+<td><strong>−1,000円</strong></td>
+</tr>
+<tr>
+<td>8頭すべてのBOX</td>
+<td>56点</td>
+<td>5,600円</td>
+<td>+19,520円</td>
+</tr>
+<tr>
+<td>相手6頭だけのBOX</td>
+<td>20点</td>
+<td>2,000円</td>
+<td>+23,120円</td>
+</tr>
+</tbody>
+</table></div>
+<p>クビ差です。あと数センチ前に出ていれば、何も考えずに済んだ。でもそれは運の話で、構造の話ではありません。<strong>軸2頭を決め打つという縛りが、この回は25,120円を丸ごと取り逃しました。</strong></p>
+<p>同じ形が10戦のうち4回ありました。馬は全部当てていて、軸で落としている。</p>
+<h2>◎と○で差が出た</h2>
+<p>10戦ぶんを数え直したら、予想していなかったものが出てきました。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>3着以内に入った回数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>アプリの ◎</td>
+<td><strong>3 / 10</strong></td>
+</tr>
+<tr>
+<td>アプリの ○</td>
+<td><strong>7 / 10</strong></td>
+</tr>
+<tr>
+<td>両方そろって（＝当たる条件）</td>
+<td>3 / 10</td>
+</tr>
+</tbody>
+</table></div>
+<p>片方だけが3着以内に入った4戦は、<strong>全部 ○ だけ</strong>でした。◎だけが入った回は一度もありません。</p>
+<p>アプリにとっての本命より、対抗のほうが来ている。10戦ぶん数えるまで気づきませんでした。</p>
+<p>それでも軸は変えませんでした。○の1頭軸に替えると的中は3回から6回に増えるのですが、点数が6点から15点に増えるので、回収率は188.8%から171.1%に下がります。1円あたりでは今のほうが良い。</p>
+<p>それに、4戦ぶんの偏りです。コインを4回投げて4回とも表が出る程度のことは、普通に起こります。<strong>次の10戦で同じ傾向が続いたら、そのときに変えます。</strong></p>
+<h2>「3着内率」が通じないとき</h2>
+<p>機械枠は3着内率の上位3頭を無条件で選びます。物語や前走の着順で差し替えてはいけない、とルールに書いてあります。</p>
+<p>10戦やって、この指標が通じないレースの形が見えてきました。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>馬</th>
+<th>戦数</th>
+<th>3着内率</th>
+<th>着順</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ミラージュナイト</td>
+<td>13戦</td>
+<td>.692（1位）</td>
+<td><strong>12着</strong></td>
+</tr>
+<tr>
+<td>シャイニングソード</td>
+<td>12戦</td>
+<td>.833（2位）</td>
+<td><strong>11着</strong></td>
+</tr>
+<tr>
+<td>サヴォアフェール</td>
+<td>7戦</td>
+<td>.857（1位）</td>
+<td><strong>10着</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>ミラージュナイトは3600mのレースで、それまで2600mまでしか走ったことがありませんでした。シャイニングソードは216日ぶりの休み明けで、直近4走はすべて2400m以上、当日は2000m。</p>
+<p><strong>3着内率は「いつの3着か」「どの距離の3着か」「どの格の3着か」を区別しません。</strong> 3年前の1800mの3着も、先月の3600mの3着も、同じ1回です。</p>
+<p>ここで、戦数に下限を設けようかと考えました。1戦しか走っていない馬の「3着内率1.000」を1位に据えるのは、さすがに無理がある。そう思って、10戦ぶんを洗い直しました。</p>
+<p><strong>逆でした。</strong></p>
+<p>1戦で1.000だったカランダガンという馬は、ジャパンカップで<strong>2着</strong>に来ています。飛んだのは13戦・12戦の馬のほうです。下限を設けていたら、<strong>来た馬を1頭外して、飛んだ馬は全部残っていました。</strong></p>
+<p>というわけで、下限は設けないことにしました。代わりに「距離未経験」「150日以上の休み明け」「直近4走に3着以内なし」「格上げ」の4つを、レース前に記録だけしておいて、次の10戦で着順と突き合わせます。除外はしません。</p>
+<h2>検証の外で、1回だけ別の買い方を試した</h2>
+<p>12月6日のチャンピオンズカップはダート戦で、検証の対象外にしています。対象外なら検証の数字を汚さないので、ここで<strong>軸を置かない5頭BOX</strong>を1回だけ試しました。</p>
+<p>結果は不的中でした。ただ、これは買い方のせいではありませんでした。いつもの軸2頭ながしでもAIの ◎ が13着で外れていて、8頭BOXでも配当4,820円が点数5,600円に届かず赤字です。<strong>どう組んでも負けていた。</strong></p>
+<p>このレースで分かったのは別のことでした。<strong>ダートでは3着内率がほとんど働きません。</strong> 16頭中12頭が.600以上に固まっていて、順位がつかない。1位の馬は1着でしたが、2位は13着、3位は16着・大差。2着に来たのは10位の馬でした。</p>
+<p>ダート戦を検証から外しているのは「モデルのダート学習量が未確認だから」という理由でしたが、指標のほうも効かない、という理由が1つ増えました。</p>
+<h2>ここからは、私のミスの話</h2>
+<p>12月12日の中日新聞杯。2着に来たのは<strong>16番人気のキングズパレス</strong>でした。</p>
+<p>この馬は3着内率.643で、全18頭中6位。機械枠（上位3頭）には届きませんが、<strong>裁量枠で拾える位置にいました。</strong></p>
+<p>レース前に、私はこう書いています。</p>
+<blockquote>
+<p>直近4走は9着・7着・8着・6着で、3着以内が1回もない。3着内率.643は、ほぼ過去の遺産です。</p>
+</blockquote>
+<p>それで外しました。代わりに選んだ裁量枠3頭は、7着・6着・13着でした。</p>
+<p>AIが悪いわけでも、ルールが悪いわけでもありません。<strong>ルールの外側で自分の判断を足して、間違えた。</strong> 三連複の配当は234,860円でした。</p>
+<p>前回の記事で「選び方を文章にしておけば迷わない」と書いたのですが、裁量枠だけは、まだ文章になっていません。「直近の道悪実績」「そのコースの勝ち鞍」「前走1着」と、レースごとに根拠がばらばらです。ここを書き出せていないうちは、機械枠と裁量枠の比率をいじる話にも入れません。</p>
+<h2>10戦で決めたこと</h2>
+<p>変えたのは2つだけです。</p>
+<ol>
+<li><strong>1レースの投資額を1,000円にした。</strong> 本体600円に加えて、残額400円で2枚目（軸を1頭入れ替えた4点）を買う</li>
+<li><strong>JRA戦績0戦の馬を機械枠の対象外にした。</strong> 3着内率が計算できないためで、成績が悪いという意味ではありません。裁量枠では選べます</li>
+</ol>
+<p>1つ目は、実態に合わせただけです。「残り400円も使います」が5戦続いていて、ルールに書いていない買い方を5戦も続けるほうが、記録としては不正確になります。</p>
+<p>ただし正直に書いておくと、<strong>この追加400円はここまでマイナスです。</strong> 5戦で2,000円使って、払戻は1,020円の1回だけ。差し引き −980円。正式な検証額にしたので、次の10戦ではこれも含めて測られます。</p>
+<p>変えなかったのは3つ。軸の決め方、3着内率の下限、機械枠と裁量枠の比率です。いずれも「気になる差は出たが、10戦では決め手にならない」という判断でした。</p>
+<h2>数字の読み方</h2>
+<p>38戦で回収率110.6%ですが、これは予想精度を示すものではありません。</p>
+<p>プラス収支の大部分は、6月の宝塚記念1回の的中（18,900円）で成立しています。検証中の買い方も10戦4的中で、まだ何も言える母数ではありません。<strong>統計的には運の範囲内</strong>としてお読みください。</p>
+<p>現在の検証は <strong>10 / 20戦</strong> です。あと10戦たまったら、同じ集計をもう一度やって、続けるか変えるかを判断します。</p>
+<h2>追記：この記事を書いた翌日に当たった</h2>
+<p>この記事を書いたのが12月18日で、翌19日の<strong>ターコイズステークス（中山・芝1600m）で的中しました。</strong> 三連複 9,240円。1,000円使って払戻9,240円、<strong>+8,240円</strong>です。</p>
+<p>本文に「軸2頭がそろって3着以内に入ったのは3/10」と書きましたが、<strong>4/11になりました。</strong> ◎と○の差も、◎4/11・○8/11です。</p>
+<p>書いた翌日に当たったので間が抜けていますが、<strong>この1戦は本文で決めたことが直接効いた例</strong>なので、消さずに足しておきます。</p>
+<p>当たった理由は、機械枠の3頭目にあります。</p>
+<p>この日の出走馬に、<strong>佐賀所属の地方馬が1頭いました。</strong> 3着内率は <strong>.867</strong> で、16頭中2位。機械的に並べれば、そのまま機械枠に入ります。</p>
+<p>ただしこの .867 は、<strong>佐賀のダートで稼いだ数字</strong>です。JRAでの戦績は0戦。本文の「検証の外で、1回だけ別の買い方を試した」で書いたチャンピオンズカップのルヴァレドクール（.900で16着・大差）と、同じ形でした。</p>
+<p>10戦レビューで決めたルールに「<strong>JRA戦績0戦の馬は機械枠の対象外。裁量枠では選べる</strong>」という一文があります。外国馬を想定して書いたものですが、地方馬にも当てはめました。</p>
+<p>その結果、こうなりました。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>機械枠の3頭</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>地方馬を入れていたら</td>
+<td>地方馬(.867) / タイセイボーグ(.750) / ナムラコスモス(.556)</td>
+</tr>
+<tr>
+<td><strong>実際（対象外にした）</strong></td>
+<td>タイセイボーグ / ナムラコスモス / <strong>ワタシマツワ(.500・13番人気)</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>3枠目が3着内率.500の同率3頭の争いになり、「<strong>同率は人気薄優先</strong>」という別のルールが働いて、13番人気のワタシマツワが入りました。</p>
+<p><strong>その馬が2着です。</strong></p>
+<p>地方馬を機械枠に入れていたら、この枠は埋まっていました。ちなみにその地方馬は、裁量枠で拾って9着でした。</p>
+<p>本文で「3着内率に下限は設けない。代わりに条件を記録する」と書きました。<strong>その方向でいいかもしれない、という最初の手応えです。</strong> ただし1戦です。次に同じ場面が来て同じ判断をしたとき、同じ結果になるかは分かりません。</p>
+<p><strong>うまくいかなかったこともあります。</strong> 残り400円で買う2枚目で、◎を外しました。3着内率が16頭中15位だったからです。<strong>その◎が3着に来ました。</strong> 代わりに入れた馬は12着。2枚目の軸の決め方は、3回試して的中0回です。</p>
+<p>検証は <strong>11 / 20戦</strong> になりました。</p>
+<h2>最後に</h2>
+<p>このサイトは<strong>無料・非営利</strong>で運営しています。予想情報の有料販売は行っていません。JRAやnetkeibaなど外部サービスの画像・データの無断転載もしていません。</p>
+<p>馬券は20歳以上でないと購入できません。また、のめり込みに不安やお悩みがあれば、ひとりで抱えずに相談してください。JRAも案内している「<a href="https://www.koeikyogi.jp/addiction/gcc.html" target="_blank" rel="noopener">公営競技ギャンブル依存症カウンセリングセンター</a>」（<strong>0120-321-153</strong>・予約受付 平日9:00〜17:00）で相談できます。お住まいの地域の精神保健福祉センターなどでも相談でき、近くの窓口は依存症対策全国センターの「<a href="https://www.ncasa-japan.jp/you-do/treatment/treatment-map/" target="_blank" rel="noopener">お近くの専門相談窓口・専門医療機関を探す</a>」で探せます。</p>
+<p>余裕のある範囲で、記録を取りながら楽しむのが一番だと思います。</p>
+  </article>
+  <footer><a href="../">← KEIBA AI トップへ戻る</a></footer>
+</div>
+</body>
+</html>
